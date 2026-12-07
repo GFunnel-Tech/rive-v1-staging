@@ -16,4 +16,9 @@ for root, _, files in os.walk(site):
                 s = s.replace('<form class="rive-form"', '<p class="form-note" role="note"><span class="ph">[Staging preview: this form is not connected yet. It sends leads by email once the site is on Rive\'s WordPress host.]</span></p>\n<form class="rive-form" onsubmit="return false"', 1)
             open(p, 'w', encoding='utf-8').write(s)
 open(os.path.join(site, '.nojekyll'), 'w').close()
+# QC helper (staging only, not part of the theme): the site at phone size, side by side.
+open(os.path.join(site, 'qc-phone.html'), 'w').write('''<!doctype html><html><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Rive V1: phone check</title>
+<style>body{margin:0;background:#222;display:flex;gap:24px;padding:16px;font:13px sans-serif;color:#ddd;overflow-x:auto}iframe{width:390px;height:844px;border:6px solid #000;border-radius:28px;background:#fff}</style></head>
+<body><div>Home (390 x 844)<br><iframe src="./"></iframe></div><div>Nike<br><iframe src="category-winners/nike/"></iframe></div><div>Short page<br><iframe src="category-winners/vela/"></iframe></div></body></html>
+''')
 print('ok')
