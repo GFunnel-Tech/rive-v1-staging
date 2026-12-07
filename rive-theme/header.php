@@ -13,7 +13,8 @@
 <?php endif; ?>
 <header class="site-header" id="site-header">
 	<a class="logo" href="<?php echo esc_url( home_url( '/' ) ); ?>" aria-label="<?php echo esc_attr( rive_opt( 'business_name' ) ); ?>, home"><?php echo esc_html( rive_opt( 'main_name' ) ); ?></a>
-	<nav aria-label="Main">
+	<button class="menu-btn" type="button" aria-controls="main-nav" aria-expanded="false"><span class="menu-bars" aria-hidden="true"></span><span class="menu-label">Menu</span></button>
+	<nav aria-label="Main" id="main-nav">
 		<?php
 		wp_nav_menu( array( 'theme_location' => 'main', 'container' => false, 'fallback_cb' => 'rive_menu_fallback', 'depth' => 1 ) );
 		?>

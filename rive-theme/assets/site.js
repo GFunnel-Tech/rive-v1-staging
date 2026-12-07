@@ -4,6 +4,15 @@
   function onScroll() { if (hdr) hdr.classList.toggle('solid', window.scrollY > 10); }
   window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
+  // Phone menu: button opens and closes the main nav; Escape or a link tap closes it
+  var btn = hdr && hdr.querySelector('.menu-btn');
+  if (btn) {
+    var setOpen = function (o) { hdr.classList.toggle('menu-open', o); btn.setAttribute('aria-expanded', o ? 'true' : 'false'); };
+    btn.addEventListener('click', function () { setOpen(btn.getAttribute('aria-expanded') !== 'true'); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && hdr.classList.contains('menu-open')) { setOpen(false); btn.focus(); } });
+    hdr.querySelectorAll('nav a').forEach(function (a) { a.addEventListener('click', function () { setOpen(false); }); });
+  }
+
   var els = document.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (en) {

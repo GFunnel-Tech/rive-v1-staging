@@ -1,13 +1,13 @@
 <?php
 /**
  * First-run content: the V1 brands. Runs once when the theme is switched on, and only if there are no brands yet,
- * so it never overwrites edits. Copy: "Rive website - V1 copy.md", section 1a (Hyperion, 4 Dec 2026).
+ * so it never overwrites edits. Copy: "Rive website - V1 copy.md", section 1a (4 Dec 2026).
  */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
 function rive_seed_brands() {
 	$nike_essay = file_get_contents( RIVE_DIR . '/seed/nike-essay.html' ); // phpcs:ignore
-	$pending    = '<!-- wp:paragraph --><p>[in progress] The essay for this brand (600 to 900 words) is written by Hyperion once Ryan names the brand.</p><!-- /wp:paragraph -->';
+	$pending    = '<!-- wp:paragraph --><p>[in progress] The essay for this brand (600 to 900 words) is written once Ryan names the brand.</p><!-- /wp:paragraph -->';
 	$brands     = array(
 		array(
 			'title' => 'Nike', 'slug' => 'nike', 'content' => $nike_essay,
