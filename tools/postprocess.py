@@ -9,6 +9,8 @@ for root, _, files in os.walk(site):
         if p.endswith(('.html', '.css', '.js', '.txt')):
             s = open(p, encoding='utf-8').read()
             s = re.sub(r'\?ver=[0-9.]+', '', s)
+            # Feeds only exist on a live WordPress host, not on the static staging copy.
+            s = re.sub(r'<link rel="alternate" type="application/(rss|atom)\+xml"[^>]*>\s*', '', s)
             s = s.replace('http://127.0.0.1:9400/', base).replace('http:\\/\\/127.0.0.1:9400\\/', base.replace('/', '\\/'))
             s = s.replace('http://127.0.0.1:9400', base.rstrip('/'))
             if 'class="rive-form"' in s:
