@@ -1,0 +1,8 @@
+{
+  "$schema": "https://playground.wordpress.net/blueprint-schema.json",
+  "steps": [
+    { "step": "setSiteOptions", "options": { "blogname": "RIVE Creative", "blogdescription": "Video production just south of Dallas, Texas", "permalink_structure": "/%postname%/", "timezone_string": "America/Chicago" } },
+    { "step": "activateTheme", "themeFolderName": "rive" },
+    { "step": "runPHP", "code": "<?php require '/wordpress/wp-load.php'; rive_register_brand_type(); rive_maybe_seed(); flush_rewrite_rules(); echo 'seeded '.count(get_posts(['post_type'=>'rive_brand','numberposts'=>-1]));" }
+  ]
+}
